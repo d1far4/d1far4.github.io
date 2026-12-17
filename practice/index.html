@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 задач аналитика с разбором — SQL, Python и Bash</title>
+<meta name="description" content="Разберите заказы магазина в SQL, строки с артикулами в Python и журнал сервера в Bash. 12 бесплатных заданий с подсказками и объяснениями в браузере.">
+<meta name="theme-color" content="#183331">
+<style>
+:root{--ink:#152d2b;--muted:#526661;--line:#cdd9d5;--active:#136853;--paper:#f4f7f5;--bright:#bdf58e;--mono:ui-monospace,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:var(--active);text-decoration-thickness:1px;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #267ab5;outline-offset:4px}
+[hidden]{display:none!important}.wrap{width:min(1100px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}.bar,.row,.tabs,.choices button,.jump,.cell,.bottom{display:flex;align-items:center}.bar,.row,.cell,.bottom{justify-content:space-between;gap:1rem}.bar{min-height:66px}.brand{font-weight:750;letter-spacing:-.03em;display:flex;align-items:center;gap:.65rem;font-size:1.1rem}.brand svg{height:27px;width:27px}
+#score{font-size:.92rem;font-variant-numeric:tabular-nums;color:var(--muted)}main{padding:clamp(1.5rem,3.8vw,3rem) 0}.top h1{margin:0;font-size:clamp(2rem,4vw,2.9rem);letter-spacing:-.047em;line-height:1.1}.top p{color:var(--muted);margin:.7rem 0 1.55rem;max-width:65ch}.tabs{gap:.35rem;border-bottom:1px solid var(--line);margin-bottom:1.6rem}.tabs button{padding:.7rem 1.15rem .85rem;font-weight:650;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:.65rem}.tabs small{font-size:.83rem;font-family:var(--mono);font-weight:400}.tabs [aria-pressed=true]{color:var(--active);border-color:var(--active)}
+.board{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(1.6rem,4.1vw,3.5rem);align-items:start}.desk{background:#153431;color:#edf6ef;border-radius:15px;padding:1.4rem 1.5rem;box-shadow:0 6px 18px #0b36280d;min-width:0}.desk .tag{font-size:.85rem;font-weight:600;letter-spacing:.045em;color:#c0d4ce}.desk table{border-collapse:collapse;width:100%;font-family:var(--mono);text-align:left;color:#f3fbf7;font-size:.94rem;margin:.7rem 0 .3rem}.desk td,.desk th{padding:.39rem .35rem;border-bottom:1px solid #ffffff20}.desk th{color:#b0cac1;font-weight:500}.desk td:nth-child(3){font-variant-numeric:tabular-nums}.desk tr:last-child td{border:none}.null{color:#c6cec9;font-style:italic}.desk pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:.7rem 0 .2rem;font: .98rem/1.62 var(--mono);tab-size:2}.desk pre b{color:#c2f897;font-weight:500}.desk pre i{color:#ffd5a9;font-style:normal}.desk hr{border:none;border-bottom:1px solid #ffffff38;margin:1.35rem 0 1.25rem}
+.desk p{font-size:.92rem;color:#c8dcd6;margin:.85rem 0 .25rem}.ask{min-width:0}.jump{gap:.5rem}.jump button{height:34px;width:38px;border:1px solid var(--line);border-radius:8px;font: .88rem var(--mono);background:white}.jump [data-state=right]{background:#daf0df;color:#135a38}.jump [data-state=wrong]{background:#fae7dd;color:#8b3719}.jump button[aria-current=step]{background:#173832;color:white;border-color:#173832}
+#pos{font-size:.9rem;color:var(--muted)}h2{font-weight:700;font-size:clamp(1.35rem,2.25vw,1.78rem);letter-spacing:-.032em;line-height:1.19;margin:1.35rem 0 1rem}.choices{display:grid;gap:.56rem}.choices button{padding:.67rem .9rem;gap:.88rem;border:1px solid var(--line);border-radius:10px;background:white;font:1rem/1.5 var(--mono);text-align:left;overflow-wrap:anywhere;min-width:0;transition:background 100ms,border-color 100ms}.choices button span{border-radius:6px;font-size:.86rem;font-weight:600;padding:.2rem 0;flex-shrink:0;width:1.9rem;text-align:center;background:var(--paper);color:var(--muted)}
+.choices button:not(:disabled):hover{border-color:#508c7d;background:#fbfffa}.choices button:disabled{cursor:default;opacity:1}.choices .yes,.choices .yes span{background:#def5df;border-color:#4d9c68;color:#145532}.choices .no,.choices .no span{background:#ffede2;border-color:#cd805d;color:#803213}#tip,#feedback{margin-top:1rem}#tip{font-size:.96rem;text-decoration:underline;text-underline-offset:4px;color:var(--active)}#feedback{border-left:3px solid var(--active);padding-left:.9rem}#feedback p{margin:.3rem 0 0}#feedback.bad{border-left-color:#c6592b}.primary{font-weight:600;color:white;background:#116750;padding:.75rem 1.18rem;border-radius:9px;margin-top:1.2rem}.primary:hover{background:#0b523e}.bottom{margin-top:2.1rem;border-top:1px solid var(--line);padding:1.2rem 0 .5rem;flex-wrap:wrap;color:var(--muted);font-size:.95rem}.bottom p{margin:0}.actions{display:flex;flex-wrap:wrap;gap:.7rem}.actions .quiet{margin-top:1.2rem;padding:.5rem 1rem;text-decoration:underline;text-underline-offset:4px}.cell{padding:1rem 0;border-top:1px solid var(--line);flex-wrap:wrap}.cell a{margin-right:1rem;display:inline-block}.cell div{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}footer{margin:1.6rem 0 1rem;color:var(--muted);font-size:.92rem}#result{max-width:820px;margin:2rem auto}#result .lead{font-size:1.15rem;color:var(--muted)}
+@media(max-width:780px){.board{grid-template-columns:1fr;gap:1.25rem}.bar{min-height:56px}.desk{padding:1.15rem}.top h1{font-size:2rem}.top p{margin:.55rem 0 .9rem}.tabs{margin-bottom:1rem;gap:.1rem}.tabs button{padding:.7rem .45rem;gap:.45rem;justify-content:center;flex:1}.desk pre{font-size:.9rem}.desk table{font-size:.84rem}.desk td,.desk th{padding:.28rem .08rem}.brand{font-size:.97rem}.bar{gap:.4rem}#score{font-size:.8rem}.cell{gap:.5rem}h2{margin-top:1rem}}
+@media(max-width:374px){.tabs button{font-size:.92rem}.tabs small{font-size:.72rem}.desk{padding:.9rem}.brand svg{display:none}.desk table{font-size:.78rem}.row{gap:.45rem}.jump button{width:32px}#pos{font-size:.82rem}}
+</style></head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#153431"/><path d="M6 8l6 6-6 6M14 20h8" stroke="#bdf58e" stroke-width="2.5"/></svg>Практикум аналитика</div><span id="score" aria-live="polite">Решено 0 из 12</span></div></header>
+<main class="wrap">
+<section id="game">
+<div class="top"><h1>12 задач на данных магазина</h1><p>Что вернёт код? Выберите вариант и сразу проверьте свой ответ. Начать можно с любой темы.</p></div>
+<nav id="tabs" class="tabs" aria-label="Темы"></nav>
+<div class="board">
+<section class="desk" aria-label="Исходные данные и код"><div id="sample"></div><div id="lang" class="tag"></div><pre id="code"></pre></section>
+<section class="ask"><div class="row"><span id="pos"></span><nav class="jump" id="jump" aria-label="Задачи по теме"></nav></div>
+<h2 id="question" tabindex="-1"></h2><div class="choices" id="choices"></div>
+<button type="button" id="tip">Подсказка</button>
+<div id="feedback" role="status" hidden></div><button class="primary" id="next" hidden>Следующая задача</button></section>
+</div>
+<div class="bottom"><p id="further"></p><button type="button" id="summary" hidden>Посмотреть итог</button></div>
+</section>
+<section id="result" hidden><h1 tabindex="-1" id="headline"></h1><p id="lead" class="lead"></p><h2>Где продолжить практику</h2><div id="resources"></div><div class="actions"><button type="button" class="primary" id="retry">Повторить ошибки</button><button type="button" class="quiet" id="again">Начать заново</button></div></section>
+<noscript>Для проверки ответов нужен JavaScript. Сами <a href="https://d1far4.github.io/">учебные материалы</a> доступны без него.</noscript>
+<footer>Все данные учебные. Ответы хранятся только на этой странице до её перезагрузки.</footer>
+</main>
+<script>
+"use strict";
+const tasks = [{"tag":"SQL","title":"Какая сумма попала в выручку?","sample":{"headers":["id","buyer","amount","state"],"rows":[[101,"Вера",600,"paid"],[102,"Лев",350,"paid"],[103,"Лев",350,"void"],[104,"Майя",null,"new"],[105,"Вера",400,"paid"]]},"code":"SELECT SUM(amount)\nFROM orders\nWHERE state = 'paid';","answer":2,"choices":["1700","1000","1350","NULL"],"why":"Подходят заказы 101, 102 и 105. В них 600 + 350 + 400 = 1350. Заказ 103 на 350 отменён.","hint":"Сначала оставьте только строки со статусом paid, затем сложите значения amount."},{"tag":"SQL","title":"Сколько значений вернёт каждый счётчик?","sample":{"headers":["id","buyer","amount","state"],"rows":[[101,"Вера",600,"paid"],[102,"Лев",350,"paid"],[103,"Лев",350,"void"],[104,"Майя",null,"new"],[105,"Вера",400,"paid"]]},"code":"SELECT COUNT(*), COUNT(amount),\n       COUNT(DISTINCT buyer)\nFROM orders;","answer":3,"choices":["5 · 5 · 3","4 · 4 · 2","5 · 4 · 4","5 · 4 · 3"],"why":"Всего пять строк. У Майи сумма равна NULL, поэтому известных сумм четыре. Покупателей три, поскольку Вера и Лев встречаются дважды.","hint":"COUNT(*) считает строки, а COUNT(amount) пропускает NULL. DISTINCT убирает повторы."},{"tag":"SQL","title":"Кто проходит фильтр по числу покупок?","sample":{"headers":["id","buyer","amount","state"],"rows":[[101,"Вера",600,"paid"],[102,"Лев",350,"paid"],[103,"Лев",350,"void"],[104,"Майя",null,"new"],[105,"Вера",400,"paid"]]},"code":"SELECT buyer, SUM(amount)\nFROM orders\nWHERE state = 'paid'\nGROUP BY buyer\nHAVING COUNT(*) >= 2;","answer":0,"choices":["Вера · 1000","Лев · 700","Вера · 600","Лев · 350"],"why":"WHERE исключает отмену и новый заказ до группировки. У Льва осталась одна покупка, а у Веры две. HAVING оставляет только Веру.","hint":"После WHERE пересчитайте подходящие заказы каждого покупателя."},{"tag":"SQL","title":"Какую сумму покажет строка 105?","sample":{"headers":["id","buyer","amount","state"],"rows":[[101,"Вера",600,"paid"],[102,"Лев",350,"paid"],[103,"Лев",350,"void"],[104,"Майя",null,"new"],[105,"Вера",400,"paid"]]},"code":"WITH totals AS (\n  SELECT id, SUM(amount) OVER (\n    PARTITION BY buyer ORDER BY id\n    ROWS UNBOUNDED PRECEDING\n  ) AS total\n  FROM orders WHERE state = 'paid'\n)\nSELECT total FROM totals WHERE id = 105;","answer":1,"choices":["400","1000","1350","1700"],"why":"Окно считает накопительную сумму для каждого покупателя отдельно. Фильтр по id применяется за пределами окна, поэтому первая покупка Веры на 600 тоже попадает в итог.","hint":"Найдите вторую покупку Веры. Посмотрите, в какой части запроса отфильтрован id."},{"tag":"Python","title":"Какие номера попадут в список?","sample":"Заказы A-007, X-34, B-1050 и C-099","code":"import re\ns = 'Заказы A-007, X-34, B-1050 и C-099'\nprint(re.findall(r'[A-Z]-(\\d{3})\\b', s))","answer":3,"choices":["['A-007', 'C-099']","['007', '105', '099']","[7, 99]","['007', '099']"],"why":"Группа в скобках возвращает только цифры. После трёх цифр должна быть граница слова, поэтому B-1050 не подходит. Ведущие нули сохраняются в строках.","hint":"Посмотрите на скобки и на границу слова после третьей цифры."},{"tag":"Python","title":"Что останется после замены?","sample":"Цена 1 299 руб. · 2 шт.","code":"import re\ns = 'Цена 1 299 руб. · 2 шт.'\nprint(re.sub(r'(?<=\\d) (?=\\d)', '', s))","answer":0,"choices":["'Цена 1299 руб. · 2 шт.'","'Цена1299руб.·2шт.'","'Цена 199 руб. · 2 шт.'","'Цена 1 299 руб. · 2 шт.'"],"why":"Обе проверки смотрят на соседей пробела. Только между 1 и 2 у пробела с двух сторон есть цифры. Сами цифры в замену не входят.","hint":"Слева и справа от пробела должна стоять цифра."},{"tag":"Python","title":"Сколько фрагментов извлечёт шаблон?","sample":"[чай] [кофе] [какао]","code":"import re\ns = '[чай] [кофе] [какао]'\nprint(re.findall(r'\\[(.*?)\\]', s))","answer":2,"choices":["['чай] [кофе] [какао']","['[чай]', '[кофе]', '[какао]']","['чай', 'кофе', 'какао']","[]"],"why":"Ленивое повторение останавливается на первой подходящей закрывающей скобке. findall отдаёт содержимое одной группы для каждого из трёх совпадений.","hint":"Знак вопроса после звёздочки меняет характер повторения."},{"tag":"Python","title":"Как разделится строка с остатками?","sample":"чай:12;кофе:7","code":"import re\ns = 'чай:12;кофе:7'\nprint(re.split(r'([:;])', s))","answer":1,"choices":["['чай', '12', 'кофе', '7']","['чай', ':', '12', ';', 'кофе', ':', '7']","['чай:12', 'кофе:7']","[':', ';', ':']"],"why":"Захватывающая группа вокруг разделителя добавляет его в результат re.split. Для списка без разделителей достаточно оставить только класс символов [:;].","hint":"В шаблоне захватывающая группа. Проверьте, остаются ли разделители в результате."},{"tag":"Bash","title":"Сколько раз сервер вернул ошибку 5xx?","sample":"09:01 GET /tea 200 37\n09:02 POST /pay 500 18\n09:02 GET /tea 200 42\n09:03 POST /pay 503 21\n09:05 GET /tea 404 16\n09:06 GET /mug 200 59","code":"awk '$4 ~ /^5[0-9][0-9]$/ {n++}\n     END {print n+0}' access.log","answer":3,"choices":["3","1","0","2"],"why":"В четвёртом поле стоят коды ответов. К фильтру подходят 500 и 503. Код 404 относится к другой группе.","hint":"Нужен трёхзначный код, который начинается с цифры 5."},{"tag":"Bash","title":"Сколько разных адресов в журнале?","sample":"09:01 GET /tea 200 37\n09:02 POST /pay 500 18\n09:02 GET /tea 200 42\n09:03 POST /pay 503 21\n09:05 GET /tea 404 16\n09:06 GET /mug 200 59","code":"cut -d ' ' -f3 access.log | sort -u | wc -l","answer":0,"choices":["3","6","4","2"],"why":"Третье поле содержит путь. После сортировки с удалением повторов остаются /mug, /pay и /tea. wc -l считает строки.","hint":"Посмотрите, сколько раз встречается /tea. Команда sort -u оставляет одно вхождение."},{"tag":"Bash","title":"Сколько миллисекунд заняли успешные GET?","sample":"09:01 GET /tea 200 37\n09:02 POST /pay 500 18\n09:02 GET /tea 200 42\n09:03 POST /pay 503 21\n09:05 GET /tea 404 16\n09:06 GET /mug 200 59","code":"awk '$2 == \"GET\" && $4 == 200 {t += $5}\n     END {print t}' access.log","answer":1,"choices":["95","138","154","79"],"why":"Условия выполняются одновременно для трёх строк. Складываем длительности в пятом столбце, получаем 37 + 42 + 59 = 138 мс.","hint":"Пропустите запрос со статусом 404, даже если его метод GET."},{"tag":"Bash","title":"В каком порядке выведутся медленные пути?","sample":"09:01 GET /tea 200 37\n09:02 POST /pay 500 18\n09:02 GET /tea 200 42\n09:03 POST /pay 503 21\n09:05 GET /tea 404 16\n09:06 GET /mug 200 59","code":"sort -k5,5nr access.log | head -n 2 |\n  cut -d ' ' -f3","answer":2,"choices":["/tea · /mug","/pay · /pay","/mug · /tea","/mug · /pay"],"why":"Числовая сортировка по убыванию в пятом столбце ставит первыми значения 59 и 42. Соответствующие пути — /mug и /tea.","hint":"Ключ n включает числовое сравнение, а r даёт обратный порядок."}];
+const topics = [
+  {tag:'SQL',file:'sql-zadachi-ru',ref:'Задачи по SQL с решениями',step:'307073'},
+  {tag:'Python',file:'regex-ru',ref:'Регулярные выражения в Python',step:'306981'},
+  {tag:'Bash',file:'bash-logs-ru',ref:'Разбор логов в Linux',step:'307075'}
+];
+const $=id=>document.getElementById(id);
+function make(tag,content){const e=document.createElement(tag);if(content!==undefined)e.textContent=content;return e}
+function link(title,href){const a=make('a',title);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a}
+function action(title,fn){const b=make('button',title);b.type='button';b.addEventListener('click',fn);return b}
+let active=0,answers=Array(tasks.length).fill(null);
+const done=()=>answers.filter(x=>x!==null).length;
+const right=i=>answers[i]===tasks[i].answer;
+function section(t){return tasks.map((_,i)=>i).filter(i=>tasks[i].tag===t.tag)}
+function showCode(s){
+  const root=$('code');root.replaceChildren();
+  for (const token of s.split(/('[^']*'|"[^"]*"|\b(?:SELECT|SUM|OVER|PARTITION|BY|WITH|DISTINCT|COUNT|ORDER|FROM|HAVING|GROUP|AS|WHERE|ROWS|UNBOUNDED|PRECEDING|import|print|findall|sub|split|awk|sort|wc|cut|head)\b)/g)){
+    if (/^['"]/.test(token))root.append(make('i',token));
+    else if (/^[a-zA-Z]+$/.test(token)) root.append(make('b',token));
+    else root.append(token);
+  }
+}
+function renderSample(q){
+  const s=$('sample');s.replaceChildren();
+  if(q.tag==='Python')return;
+  const tag=make('div', q.tag==='SQL'?'Таблица orders':'access.log');
+  tag.className='tag';s.append(tag);
+  if(q.tag==='SQL'){
+    const t=make('table');
+    t.setAttribute('aria-label','Заказы');
+    for(const [idx,r] of [q.sample.headers,...q.sample.rows].entries()){
+      const tr=make('tr');
+      for(const v of r){const el=make(idx?'td':'th',v??'NULL');if(v===null)el.className='null';tr.append(el)}
+      t.append(tr)
+    }
+    s.append(t);
+  }else s.append(make('pre',q.sample),make('p','Время, метод, путь, код ответа и длительность в миллисекундах. Между полями один пробел.'));
+  s.append(make('hr'));
+}
+function setFeedback(title,text,bad=false){
+  const fb=$('feedback');fb.className=bad?'bad':'';
+  fb.replaceChildren(make('strong',title),make('p',text));fb.hidden=false
+}
+function listProgress(){
+  $('score').textContent='Ответов '+done()+' из '+tasks.length;
+  $('tabs').replaceChildren();$('jump').replaceChildren();
+  for(const t of topics){
+    const indexes=section(t),selected=indexes.includes(active);
+    const tab=action(t.tag,()=>openTask(indexes.find(i=>answers[i]===null)??indexes[0]));
+    tab.append(make('small',indexes.filter(i=>answers[i]!==null).length+'/'+indexes.length));tab.setAttribute('aria-pressed',String(selected));$('tabs').append(tab);
+    if(!selected)continue;
+    indexes.forEach((i,k)=>{
+      const b=action(String(k+1),()=>openTask(i));
+      let status='без ответа';
+      if(answers[i]!==null){b.dataset.state=right(i)?'right':'wrong';status=right(i)?'верно':'ошибка'}
+      b.setAttribute('aria-label','Задача '+(k+1)+', '+status);
+      if(i===active)b.setAttribute('aria-current','step');
+      $('jump').append(b)
+    })
+  }
+}
+function paintChoices(){
+  const q=tasks[active],response=answers[active],finished=response!==null;
+  $('choices').replaceChildren();
+  q.choices.forEach((value,k)=>{
+    const btn=action(undefined,()=>{
+      if(answers[active]!==null)return;
+      answers[active]=k;listProgress();paintChoices();
+      $('next').focus({preventScroll:true});
+      $('feedback').scrollIntoView({block:'nearest'})
+    });
+    const mark=finished&&k===q.answer?'✓':finished&&k===response?'×':'АБВГ'[k];
+    btn.append(make('span',mark),value);
+    if(finished){btn.disabled=true;btn.className=k===q.answer?'yes':k===response?'no':''}
+    $('choices').append(btn)
+  });
+  $('tip').hidden=finished;$('feedback').hidden=!finished;
+  $('next').hidden=!finished;
+  $('next').textContent=done()===tasks.length?'Подвести итог':'Следующая задача';
+  $('summary').hidden=done()!==tasks.length;
+  if(finished)setFeedback(right(active)?'Верно':'Верный ответ — '+q.choices[q.answer],q.why,!right(active))
+}
+function resources(t,where){
+  where.replaceChildren(link(t.ref,'https://d1far4.github.io/'+t.file+'/'),' · ',link('Курс на Stepik, 490 ₽','https://stepik.org/a/'+t.step));
+}
+function openTask(i,move=true){
+  active=i;$('game').hidden=false;$('result').hidden=true;
+  const q=tasks[i],t=topics.find(topic=>topic.tag===q.tag);
+  listProgress();renderSample(q);
+  $('lang').textContent=({SQL:'SQL · SQLite',Python:'Python 3 · re',Bash:'Bash · GNU'})[q.tag];
+  showCode(q.code);
+  $('pos').textContent='Задача '+(i+1)+' из '+tasks.length;
+  $('question').textContent=q.title;paintChoices();resources(t,$('further'));
+  if(move){$('question').focus({preventScroll:true});$('tabs').scrollIntoView({block:'start'})}
+}
+function finish(){
+  if(done()!==tasks.length)return;
+  const correct=tasks.filter((_,i)=>right(i)).length;
+  $('game').hidden=true;$('result').hidden=false;
+  $('headline').textContent='Верных ответов — '+correct+' из '+tasks.length;
+  $('lead').textContent=correct===tasks.length?'Все три темы пройдены без ошибок. Теперь попробуйте решить задачу без вариантов ответа.':'Можно повторить задания с ошибками или перейти к разбору каждой темы.';
+  $('resources').replaceChildren();
+  for(const t of topics){
+    const nums=section(t),item=make('div'),links=make('div');
+    item.className='cell';resources(t,links);
+    item.append(make('strong',t.tag+' · '+nums.filter(i=>right(i)).length+' из '+nums.length),links);
+    $('resources').append(item)
+  }
+  $('retry').hidden=correct===tasks.length;
+  $('headline').focus({preventScroll:true});$('result').scrollIntoView({block:'start'})
+}
+$('tip').onclick=()=>{setFeedback('Подсказка',tasks[active].hint);$('tip').hidden=true};
+$('next').onclick=()=>{
+  if(done()===tasks.length){finish();return}
+  for(let k=1;k<=tasks.length;k++){const i=(active+k)%tasks.length;if(answers[i]===null){openTask(i);return}}
+};
+$('summary').onclick=finish;
+$('again').onclick=()=>{answers.fill(null);openTask(0)};
+$('retry').onclick=()=>{answers=answers.map((value,i)=>right(i)?value:null);openTask(answers.indexOf(null))};
+openTask(0,false);
+
+</script></body></html>
